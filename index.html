@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimbus — Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">🌤</div>
+      <span class="brand-name">nim<em>bus</em></span>
+    </div>
+    <div class="header-right" id="dateTime">—</div>
+  </header>
+
+  <div class="status-bar" id="statusBar">
+    <div class="spinner" id="statusSpinner"></div>
+    <span id="statusMsg">Fetching weather data…</span>
+  </div>
+
+  <div class="search-row">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search-input" id="cityInput" type="text" placeholder="City name — London, Dubai, São Paulo…" autocomplete="off">
+      <button class="search-btn" id="searchBtn">Search →</button>
+    </div>
+    <div class="unit-toggle">
+      <button class="unit-btn active" data-unit="metric">°C</button>
+      <button class="unit-btn" data-unit="imperial">°F</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-location">📍 <span id="regionLabel">—</span></div>
+      <div class="hero-city" id="cityName">Loading…</div>
+      <div class="hero-condition" id="condition">—</div>
+      <div class="hero-meta">
+        <div class="hero-stat"><div class="hero-stat-dot"></div><span id="humidity">— %</span> humidity</div>
+        <div class="hero-stat"><div class="hero-stat-dot"></div><span id="windSpeed">—</span> wind</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="weather-glyph" id="weatherGlyph">🌤</div>
+      <div class="hero-temp" id="temperature">—<sup>°C</sup></div>
+      <div class="hero-feels" id="feelsLike">Feels like —</div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">🌡</div><div class="stat-label">Feels Like</div><div class="stat-value" id="statFeels">—</div></div>
+    <div class="stat-card"><div class="stat-icon">💧</div><div class="stat-label">Humidity</div><div class="stat-value" id="statHumidity">—</div></div>
+    <div class="stat-card"><div class="stat-icon">💨</div><div class="stat-label">Wind</div><div class="stat-value" id="statWind">—</div></div>
+    <div class="stat-card"><div class="stat-icon">🔵</div><div class="stat-label">Pressure</div><div class="stat-value" id="statPressure">— hPa</div></div>
+    <div class="stat-card"><div class="stat-icon">🌅</div><div class="stat-label">UV Index</div><div class="stat-value" id="statUV">—</div></div>
+    <div class="stat-card"><div class="stat-icon">👁</div><div class="stat-label">Visibility</div><div class="stat-value" id="statVis">— km</div></div>
+  </div>
+
+  <div class="section-label">5-Day Forecast</div>
+  <div class="forecast-row" id="forecastRow"></div>
+
+  <footer>
+    <span class="footer-brand">Powered by <strong>Open-Meteo</strong> · No API key required</span>
+    <span class="footer-api"><span class="api-dot"></span>Live data</span>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
